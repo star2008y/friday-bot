@@ -106,13 +106,78 @@ main.turn{animation:pageIn .25s ease}
 .drawer h3.collapsed::after,.drawer h4.collapsed::after{transform:rotate(-90deg)}
 .drawer a{margin-left:12px;border-left:1px solid var(--border);border-radius:0 10px 10px 0}
 .drawer a.active{border-left-color:var(--accent)}
+
+/* GitBook-like reading layout, original implementation */
+:root{--accent:#4c8dff;--bg:light-dark(#fff,#111113);--surface:light-dark(#fff,#17171a);--surface2:light-dark(#f4f4f5,#1e1e22);--text:light-dark(#18181b,#f4f4f5);--muted:light-dark(#63636b,#a3a3ad);--border:light-dark(#e4e4e7,#29292f)}
+body{line-height:1.75;font-size:16px}
+header.site{height:64px;background:var(--bg)}
+.bar{max-width:none;height:64px;padding:0 28px;gap:28px}
+.brand{font-size:1.25rem;font-weight:750}
+.top-search{margin:0 auto;width:min(560px,46vw);position:relative}
+.top-search input{width:100%;height:42px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);padding:0 74px 0 38px;font-size:.95rem;outline:none}
+.top-search input:focus{border-color:var(--accent)}
+.top-search::before{content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.15rem}
+.top-search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font:12px system-ui;border:1px solid var(--border);border-radius:5px;padding:2px 6px;background:var(--surface2)}
+.lang{color:var(--muted);font-size:.92rem;white-space:nowrap}
+.drawer{background:var(--bg);border-right:1px solid var(--border);box-shadow:none;padding:24px 28px 36px}
+.drawer-head{border-bottom:0;margin-bottom:4px}
+.drawer-head strong{font-size:1.25rem}
+.drawer h3{margin:20px 0 6px;font-size:.95rem;font-weight:550;color:var(--text)}
+.drawer h4{margin:16px 0 4px;font-size:.92rem;font-weight:550;color:var(--muted)}
+.drawer a{margin-left:10px;padding:7px 14px;border-left:1px solid var(--border);border-radius:0;color:var(--muted);font-size:.92rem}
+.drawer a:hover{background:transparent;color:var(--text)}
+.drawer a.active{background:transparent;color:var(--accent);border-left-color:var(--accent)}
+main{max-width:860px;padding:42px 36px 80px}
+.book-progress{display:none}
+.hero{text-align:left;padding:18px 0 8px}
+.hero h1{font-size:2.7rem;line-height:1.15}
+.hero p{margin:0;max-width:680px}
+.features{justify-content:flex-start}
+.features .badge{background:transparent;border-color:var(--border);border-radius:7px;padding:4px 10px;font-size:.85rem;color:var(--muted)}
+.hero-actions{justify-content:flex-start}
+.hero-btn{border-radius:8px;min-height:42px;padding:.55rem 1.1rem}
+.home-cards{grid-template-columns:1fr;gap:0;margin-top:34px;border-top:1px solid var(--border)}
+a.home-card{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:20px 2px}
+a.home-card:hover{transform:none;border-color:var(--border)}
+a.home-card:hover strong{color:var(--accent)}
+h2.page-title,.policy h2.policy-title{font-size:2.45rem;line-height:1.2;margin:8px 0 18px}
+.doc-section>h2{font-size:2rem;margin-top:10px}
+.policy{max-width:780px}
+.policy h2{font-size:1.65rem;margin-top:42px}
+.policy .summary{background:transparent;border:0;border-left:3px solid var(--accent);border-radius:0;padding:2px 0 2px 20px}
+.grid{grid-template-columns:1fr;gap:0}
+.cmd{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:24px 0}
+.cmd .card-title code{background:transparent;border:0;padding:0;font-size:1.12rem;color:var(--text)}
+.cmd .badge{background:transparent;border-radius:6px;padding:2px 8px}
+ul.params{border-top:0;padding-top:4px}
+.search{display:none}
+.cat-nav-btn{background:transparent;border-radius:8px}
+.toc{display:none}
+@media(min-width:1024px){
+  header.site{display:block!important}
+  .burger,.drawer-close,.overlay{display:none!important}
+  .drawer{top:64px;transform:none;width:300px;padding:26px 34px 40px}
+  .drawer-head{display:none}
+  main,footer{margin-left:300px;max-width:900px}
+  main{padding-top:48px}
+}
+@media(min-width:1320px){
+  main,footer{margin-right:270px}
+  .toc{display:block;position:fixed;top:108px;right:34px;width:215px;max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc h3{font-size:.86rem;font-weight:600;color:var(--muted);margin:0 0 14px}
+  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:.9rem;line-height:1.45;padding:6px 0}
+  .toc a:hover,.toc a.active{color:var(--accent)}
+}
+@media(max-width:1023px){.top-search,.lang{display:none}.bar{padding:0 16px}}
+@media(max-width:560px){main{padding:28px 20px 64px}.hero h1{font-size:2.25rem}h2.page-title,.policy h2.policy-title{font-size:2rem}.doc-section>h2{font-size:1.65rem}}
 </style>
 </head>
 <body>
 <header class="site">
   <div class="bar">
     <button type="button" class="burger" id="burger" aria-label="打開選單" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-    <a class="brand" href="#home">星期五</a>
+    <a class="brand" href="#home">星期五</a><div class="top-search"><input id="top-search" type="search" placeholder="搜尋..." aria-label="搜尋指令"><kbd>Ctrl K</kbd></div><span class="lang">◎ 繁體中文</span>
   </div>
 </header>
 <div class="overlay" id="overlay"></div>
@@ -144,6 +209,7 @@ main.turn{animation:pageIn .25s ease}
   <h4>其他</h4>
   <a href="#variables" data-cat="variables">訊息變數</a>
 </nav>
+<aside class="toc" id="toc" aria-label="本頁內容"></aside>
 <main id="book">
 <p id="book-progress" class="book-progress" aria-live="polite"></p>
 
@@ -443,6 +509,42 @@ drawer.querySelectorAll('h3,h4').forEach(function(h){
   h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
 });
 route();
+
+var topSearch=document.getElementById('top-search'),toc=document.getElementById('toc');
+function updateToc(){
+  var page=document.querySelector('.page.active'); if(!page){toc.innerHTML='';return;}
+  var items=[];
+  if(page.id==='commands'){
+    var sec=SECTIONS.filter(function(x){return !x.classList.contains('hidden');})[0];
+    if(sec)items=Array.prototype.slice.call(sec.querySelectorAll('.cmd:not(.hidden) .card-title'));
+  }else if(page.id==='home'){
+    items=Array.prototype.slice.call(page.querySelectorAll('.home-card strong'));
+  }else{
+    items=Array.prototype.slice.call(page.querySelectorAll('h2:not(.policy-title)'));
+  }
+  toc.innerHTML='<h3>≡ 本頁內容</h3>'+items.slice(0,24).map(function(el,i){
+    var target=el.closest('.cmd')||el.closest('.home-card')||el;
+    if(!target.id)target.id='toc-target-'+page.id+'-'+i;
+    return '<a href="javascript:void(0)" data-target="'+target.id+'">'+el.textContent.trim()+'</a>';
+  }).join('');
+  toc.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    toc.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});a.classList.add('active');
+    document.getElementById(a.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  });});
+}
+var oldShowBook=showBook;
+showBook=function(i){oldShowBook(i);updateToc();};
+var oldApply=apply;
+apply=function(){oldApply();updateToc();};
+topSearch.addEventListener('input',function(){
+  if(!document.getElementById('commands').classList.contains('active'))showBook(3);
+  q.value=topSearch.value;apply();
+});
+q.addEventListener('input',function(){topSearch.value=q.value;});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();topSearch.focus();topSearch.select();}
+});
+updateToc();
 </script>
 </body>
 </html>
