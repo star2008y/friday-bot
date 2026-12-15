@@ -8,8 +8,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>星期五｜Discord 機器人</title>
 <meta name="description" content="星期五 Discord 機器人：指令總覽、隱私權政策與服務條款。">
-<link rel="stylesheet" href="https://ui.master.co/base.css">
-<link rel="stylesheet" href="https://ui.master.co/standalone.css">
 <style>
 :root{color-scheme:light dark;--accent:#5865f2;--bg:light-dark(#f6f7fb,#14151a);--surface:light-dark(#ffffff,#1f2129);--surface2:light-dark(#eef0f7,#262933);--text:light-dark(#1b1d24,#eceef4);--muted:light-dark(#5b5f6b,#a6abb8);--border:light-dark(#e2e4ee,#333745)}
 *{box-sizing:border-box}
@@ -171,6 +169,38 @@ ul.params{border-top:0;padding-top:4px}
 }
 @media(max-width:1023px){.top-search,.lang{display:none}.bar{padding:0 16px}}
 @media(max-width:560px){main{padding:28px 20px 64px}.hero h1{font-size:2.25rem}h2.page-title,.policy h2.policy-title{font-size:2rem}.doc-section>h2{font-size:1.65rem}}
+
+/* Markdown-style document layout */
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.drawer{font-size:14px;line-height:1.55}
+.drawer h3,.drawer h4{font-size:14px!important;line-height:1.5;margin-top:18px}
+.drawer a{font-size:14px!important;padding:6px 14px;line-height:1.55}
+main{font-size:16px}
+.doc-section>h2{font-size:2.15rem;font-weight:750;letter-spacing:-.02em;margin:4px 0 14px}
+.doc-section>.muted{font-size:1rem;line-height:1.75;margin-bottom:10px}
+.grid{display:block!important}
+.cmd{display:block!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;box-shadow:none!important;padding:28px 0!important}
+.card-header,.card-body{padding:0!important;background:transparent!important}
+.cmd .card-title{font-size:1.3rem!important;font-weight:720;line-height:1.35;margin:0 0 8px!important}
+.cmd .card-title code{font:inherit!important;background:transparent!important;border:0!important;padding:0!important;color:var(--text)!important}
+.cmd .card-description{font-size:1rem;line-height:1.75;color:var(--muted);margin:0 0 12px!important}
+.cmd .badge{display:inline-flex;border:1px solid var(--border);border-radius:6px;padding:1px 8px;color:var(--muted);font-size:.82rem;background:transparent!important}
+ul.params{list-style:disc!important;margin:14px 0 0 1.25rem!important;padding:0!important;border:0!important;display:block!important}
+ul.params li{display:list-item!important;font-size:.95rem;line-height:1.7;color:var(--muted);margin:5px 0}
+ul.params li code{display:inline-block;background:var(--surface2)!important;border:1px solid var(--border)!important;border-radius:6px;padding:0 7px;color:var(--text)!important;font-size:.88em}
+.usage{font-size:.95rem;line-height:1.7;margin-top:14px}
+.accordion-item{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0}
+.accordion-trigger{cursor:pointer;font-weight:650}
+.accordion-chevron{width:16px;height:16px;vertical-align:-3px;margin-left:6px}
+@media(min-width:1180px){
+  main,footer{margin-right:270px}
+  .toc{display:block;position:fixed;top:108px;right:34px;width:215px;max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc h3{font-size:.86rem;font-weight:600;color:var(--muted);margin:0 0 14px}
+  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:.9rem;line-height:1.45;padding:6px 0}
+  .toc a:hover,.toc a.active{color:var(--accent)}
+}
 </style>
 </head>
 <body>
@@ -405,7 +435,7 @@ ul.params{border-top:0;padding-top:4px}
 </section>
 
 </main>
-<footer>星期五 · Discord 伺服器管理機器人 · 介面使用 <a href="https://ui.master.co/tw">Master UI</a></footer>
+<footer>星期五 · Discord 伺服器管理機器人</footer>
 <script>
 var SECTIONS=Array.prototype.slice.call(document.querySelectorAll('.doc-section'));
 var CATS=SECTIONS.map(function(s){return s.id;});
