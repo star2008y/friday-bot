@@ -1,8 +1,8 @@
 {
   "name": "星期五 Discord 機器人",
   "short_name": "星期五",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/friday-bot/",
+  "scope": "/friday-bot/",
   "display": "standalone",
   "background_color": "#0d1117",
   "theme_color": "#9db8ff",
@@ -19,5 +19,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/friday-bot/"
 }
