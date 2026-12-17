@@ -16,6 +16,8 @@
 <meta property="og:image" content="https://cdn.discordapp.com/avatars/1580559920116273218/5532766fe7b81c88c102e3034d9f59d2.png?size=512">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#9db8ff">
+<link rel="stylesheet" href="https://ui.master.co/base.css">
+<link rel="stylesheet" href="https://ui.master.co/standalone.css">
 <style>
 :root{color-scheme:light dark;--accent:#5865f2;--bg:light-dark(#f6f7fb,#14151a);--surface:light-dark(#ffffff,#1f2129);--surface2:light-dark(#eef0f7,#262933);--text:light-dark(#1b1d24,#eceef4);--muted:light-dark(#5b5f6b,#a6abb8);--border:light-dark(#e2e4ee,#333745)}
 *{box-sizing:border-box}
@@ -125,6 +127,8 @@ header.site{height:64px;background:var(--bg)}
 .top-search::before{content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.15rem}
 .top-search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font:12px system-ui;border:1px solid var(--border);border-radius:5px;padding:2px 6px;background:var(--surface2)}
 .lang{color:var(--muted);font-size:.92rem;white-space:nowrap}
+.dev-home{margin-left:auto;font-size:13px;color:#4a9eff;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}.dev-home:active,.dev-home:focus{color:#4a9eff;outline:none}
+a{-webkit-tap-highlight-color:transparent}
 .drawer{background:var(--bg);border-right:1px solid var(--border);box-shadow:none;padding:24px 28px 36px}
 .drawer-head{border-bottom:0;margin-bottom:4px}
 .drawer-head strong{font-size:1.25rem}
@@ -218,7 +222,7 @@ ul.params li code{display:inline-block;background:var(--surface2)!important;bord
 <header class="site">
   <div class="bar">
     <button type="button" class="burger" id="burger" aria-label="打開選單" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-    <a class="brand" href="#home">星期五</a><div class="top-search"><input id="top-search" type="search" placeholder="搜尋..." aria-label="搜尋指令"><kbd>Ctrl K</kbd></div><span class="lang">◎ 繁體中文</span>
+    <a class="brand" href="#home">星期五</a><div class="top-search"><input id="top-search" type="search" placeholder="搜尋..." aria-label="搜尋指令"><kbd>Ctrl K</kbd></div><span class="lang">◎ 繁體中文</span><a class="dev-home" href="https://xing-922.github.io/">開發者主頁</a>
   </div>
 </header>
 <div class="overlay" id="overlay"></div>
