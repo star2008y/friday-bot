@@ -203,6 +203,8 @@ ul.params li code{display:inline-block;background:var(--surface2)!important;bord
 }
 .cmd,a.home-card,.policy h2,.doc-section{scroll-margin-top:88px}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9db8ff">
 </head>
 <body>
 <header class="site">
@@ -577,5 +579,6 @@ document.addEventListener('keydown',function(e){
 });
 updateToc();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
